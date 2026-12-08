@@ -62,6 +62,15 @@ def test_no_key_is_allowed_for_local_endpoints():
     assert p.api_key is None
 
 
+def test_bare_invocation_prints_banner(capsys):
+    rc= cli.main([])
+    assert rc== 0
+    out= capsys.readouterr().out
+    # the DOOM wordmark renders; confirm the tagline printed
+    assert "Ship LLM agents as real services" in out
+    assert "agent-forge" in out.lower() or "agent_forge" in out.lower()
+
+
 def test_cli_main_runs_mock_and_succeeds(capsys):
     rc= cli.main(["--goal", "What is 2+2?"])
     assert rc== 0

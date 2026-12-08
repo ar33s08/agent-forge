@@ -18,6 +18,7 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import sys
 
 from agent_forge import __version__
 from agent_forge.agent import Agent, AgentConfig
@@ -78,6 +79,15 @@ def build_provider(args: argparse.Namespace):
 
 
 def main(argv: list[str] | None= None) -> int:
+    # Bare invocation= brand moment; scripted/pipe calls stay clean.
+    bare= (argv is not None and len(argv)== 0) or \
+          (argv is None and len(sys.argv)== 1)
+    if bare:
+        from agent_forge.banner import print_banner
+        print_banner()
+        print('  try: agent-forge --goal "What is 17*23?" --provider openai')
+        print("  help: agent-forge --help")
+        return 0
     parser= argparse.ArgumentParser(
         prog="agent-forge", description=__doc__.splitlines()[0] if __doc__ else "agent-forge"
     )
