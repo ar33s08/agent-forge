@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentForge — Ship LLM Agents as Real Services</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #fafafa;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 16px; }
+        .hero .tagline { font-size: 1.25rem; color: #a0a0b8; margin-bottom: 32px; }
+        .hero .cta {
+            display: inline-block;
+            background: #e94560;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 8px;
+        }
+        .hero .cta.secondary {
+            background: transparent;
+            border: 2px solid #a0a0b8;
+        }
+        
+        /* Problem */
+        .problem {
+            padding: 60px 20px;
+            background: white;
+        }
+        .problem h2 { font-size: 1.75rem; margin-bottom: 24px; }
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .problem-card {
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+        .problem-card h3 { font-size: 1rem; margin-bottom: 8px; color: #e94560; }
+        
+        /* Solution */
+        .solution {
+            padding: 60px 20px;
+            background: #f5f5f7;
+        }
+        .solution h2 { font-size: 1.75rem; margin-bottom: 24px; }
+        .solution ul { list-style: none; }
+        .solution li { padding: 8px 0; padding-left: 24px; position: relative; }
+        .solution li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #e94560;
+        }
+        
+        /* How it works */
+        .how {
+            padding: 60px 20px;
+            background: white;
+        }
+        .how h2 { font-size: 1.75rem; margin-bottom: 24px; }
+        .diagram {
+            background: #1a1a2e;
+            color: #a0a0b8;
+            padding: 24px;
+            border-radius: 8px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            line-height: 1.8;
+        }
+        
+        /* Code example */
+        .code-section {
+            padding: 60px 20px;
+            background: #f5f5f7;
+        }
+        .code-section h2 { font-size: 1.75rem; margin-bottom: 24px; }
+        pre {
+            background: #1a1a2e;
+            color: #e0e0e0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        code { font-family: 'SF Mono', Monaco, monospace; }
+        
+        /* Quick start */
+        .quickstart {
+            padding: 60px 20px;
+            background: white;
+        }
+        .quickstart h2 { font-size: 1.75rem; margin-bottom: 24px; }
+        .install-box {
+            background: #f5f5f7;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            background: #1a1a2e;
+            color: #a0a0b8;
+            text-align: center;
+        }
+        footer a { color: #e94560; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>AgentForge</h1>
+            <p class="tagline">Ship LLM agents as real services — not notebooks.</p>
+            <a href="https://github.com/ar33s08/agent-forge" class="cta">View on GitHub</a>
+            <a href="#quickstart" class="cta secondary">Quick Start</a>
+        </div>
+    </section>
+
+    <section class="problem">
+        <div class="container">
+            <h2>The Problem</h2>
+            <p>Most agent code stops at "the model called a tool, cool." Production agents need answers to questions demos never ask:</p>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>What if the model passes garbage to a tool?</h3>
+                    <p>Arguments validate against a pydantic model before your code runs. The error goes back to the model as an observation it can recover from.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>What if the tool itself crashes?</h3>
+                    <p>Caught, converted to a ToolResult(ok=False), fed back as an observation. The agent process does not die because a tool had a bad afternoon.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>What will this cost?</h3>
+                    <p>max_cost_usd + token pricing stop runaway spend. Every trace step carries its own cost. GET /v1/stats answers "what have we spent."</p>
+                </div>
+                <div class="problem-card">
+                    <h3>What if the loop won't stop?</h3>
+                    <p>Two independent kill switches: max_steps and max_cost_usd. Either one buys one final synthesis turn so the run exits with an answer.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>What did it actually do?</h3>
+                    <p>Full TraceStep stream per run — LLM calls, tool calls, latencies, tokens, cost — persisted to sqlite and renderable.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Did that deploy change agent behavior?</h3>
+                    <p>eval-as-CI gates on pass-rate, tool-selection accuracy, and budget-compliance. CI fails the build when behavior regresses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solution">
+        <div class="container">
+            <h2>The Solution</h2>
+            <ul>
+                <li><strong>Validated tool dispatch</strong> — pydantic-validated arguments, crash-isolated execution</li>
+                <li><strong>Execution budgets</strong> — steps AND dollars, with clean synthesis on exhaustion</li>
+                <li><strong>Persistent traces</strong> — every step, token, and cent persisted to sqlite</li>
+                <li><strong>Auth'd HTTP service</strong> — FastAPI with key auth, rate limiting, healthchecks</li>
+                <li><strong>Eval-as-CI</strong> — golden task pack fails the build on regression</li>
+                <li><strong>Three front doors</strong> — library, HTTP service, CLI — one engine</li>
+                <li><strong>No telemetry</strong> — traces stay in your sqlite file, zero phone-home</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="how">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="diagram">
+user goal ─► Agent loop ─► LlmProvider (.complete) ─► content | ToolCalls
+               ▲                                            │
+               └── ToolResults (observed, never raised) ◄───┘
+                             │
+               ToolRegistry: pydantic-validated, timed, crash-isolated
+                             │
+                 RunStore (sqlite): every step, token, and cent persisted
+            </div>
+        </div>
+    </section>
+
+    <section class="code-section">
+        <div class="container">
+            <h2>Example</h2>
+            <pre><code>from agent_forge.agent import Agent, AgentConfig
+from agent_forge.providers.openai import OpenAICompatibleProvider
+from agent_forge.tools import ToolRegistry
+
+tools = ToolRegistry()
+
+@tools.register(description="add two integers")
+def add(a: int, b: int) -> str:
+    return str(a + b)
+
+agent = Agent(
+    provider=OpenAICompatibleProvider.from_env(model="gpt-4o-mini"),
+    tools=tools,
+    config=AgentConfig(max_steps=8, max_cost_usd=0.25),
+)
+
+run = agent.run("What is 12 + 30?")
+print(run.final_output)    # "42"
+print(run.total_cost_usd)  # what that actually cost</code></pre>
+        </div>
+    </section>
+
+    <section class="quickstart" id="quickstart">
+        <div class="container">
+            <h2>Quick Start</h2>
+            <div class="install-box">
+                <pre><code># Clone and install
+git clone https://github.com/ar33s08/agent-forge.git
+cd agent-forge
+uv sync --extra dev
+
+# Run the demo (mock provider, no API key needed)
+uv run python -m agent_forge.cli --goal "What is 2+2? Use the add tool, then answer."
+
+# Run with a real provider
+uv run python -m agent_forge.cli --provider openai --model gpt-4o-mini --goal "What is 17*23?"</code></pre>
+            </div>
+            <p>Full documentation: <a href="https://github.com/ar33s08/agent-forge/blob/main/docs/QUICKSTART.md">docs/QUICKSTART.md</a></p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><a href="https://github.com/ar33s08/agent-forge">GitHub</a> · <a href="https://github.com/ar33s08">GitHub Profile</a> · <a href="https://www.linkedin.com/in/arees-manesia">LinkedIn</a></p>
+            <p style="margin-top: 8px; font-size: 0.85rem;">Apache-2.0 License · Built with ❤️ on a DGX Spark</p>
+        </div>
+    </footer>
+</body>
+</html>
