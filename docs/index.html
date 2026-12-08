@@ -109,6 +109,8 @@
   .cursor-line { color: var(--accent); }
   .cursor-line .blk { animation: blink 1.1s step-end infinite; }
   .caption { font-size: 11.5px; color: var(--dim); margin-top: 12px; }
+  .logo-art { color: var(--accent); }
+  .logo-spacer { display: block; height: 10px; }
 
   section { padding: 56px 0; }
   h2 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; }
@@ -192,6 +194,13 @@
           </div>
           <div class="term-body">
 <pre>
+<span class="logo-art">  ___  _____  _____ _   _ ___________ ___________ _____  _____
+ / _ \|  __ \|  ___| \ | |_   _|  ___|  _  | ___ \  __ \|  ___|
+/ /_\ \ |  \/| |__ |  \| | | | | |_  | | | | |_/ / |  \/| |__
+|  _  | | __ |  __|| . ` | | | |  _| | | | |    /| | __ |  __|
+| | | | |_ \ \| |___|\  | | | | |   \ \_/ / |\ \| |_\ \| |___
+\_| |_/____/\____/|_| |_|  |_|    \___/|_|_\____/\____/</span>
+<span class="logo-spacer"></span>
 <span class="prompt">~/agent-forge %</span> <span class="cmd">agent-forge</span> <span class="flag">--goal</span> <span class="str">"What is 17*23?"</span> <span class="flag">--provider</span> <span class="cmd">openai</span>
 
 <span class="run"># run run_3a0f... [succeeded]</span>
