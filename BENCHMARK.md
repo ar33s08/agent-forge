@@ -39,7 +39,7 @@
 
 ## Caveats (stated honestly)
 
-- **n=5** is not statistically robust. Re-run before publishing external claims.
+- **n=5** per session (n=10 total after the 2026-12-15 re-run) is still a small sample. Quote ranges, not single numbers.
 - **Shared hardware.** The Spark serves other workloads; latency is not isolated.
 - **One goal.** This measured a single task type (arithmetic via calculator tool). A fuller benchmark would sweep multiple task types and provider backends.
 - **No comparison baseline.** We don't yet have side-by-side numbers against a hosted API for the same task. That's a Day 4+ addition, not a fabrication risk.
@@ -54,3 +54,21 @@ uv run python scripts/live_demo.py \
 ```
 
 Raw JSON is regenerated each run; the harness writes `evals/report.json` for the CI eval gate.
+
+
+## Re-run — 2026-12-15 (same goal, same harness, shared box)
+
+The first n=5 was repeated on the same Spark, later in the day while it was also serving other work. All 5 succeeded.
+
+| Run | Wall (ms) | Status | Steps | LLM calls | Tool calls | Tokens in+out |
+|---|---|---|---|---|---|---|
+| 1 | 51470 | succeeded | 3 | 2 | 1 | 708+4243 |
+| 2 | 57014 | succeeded | 5 | 3 | 2 | 1077+3412 |
+| 3 | 19493 | succeeded | 5 | 3 | 2 | 1078+1400 |
+| 4 | 43696 | succeeded | 3 | 2 | 1 | 708+2489 |
+| 5 | 26263 | succeeded | 3 | 2 | 1 | 708+1421 |
+
+- Wall time range: 19.5 s – 57.0 s (mean 39.6 s). Tool calls still execute in <1 ms, so the spread is GPU queueing on a shared box, not runtime overhead.
+- Tokens in 708–1078 (identical prompts → similar prompt sizes), out 1400–4243 (reasoning verbosity varies run to run).
+- Tool calls 1–2 per run. All 5 answers were 391, and in all 5 the model pointed out that the calculator tool only does add/subtract and that it computed the product itself.
+- Combined across both sessions (n=10): wall 6.9 s – 57.0 s, input tokens 708–1881, output tokens 1047–4243, 1–5 tool calls.

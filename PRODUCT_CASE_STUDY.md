@@ -54,7 +54,7 @@ Three front doors, one engine: library, HTTP service, CLI.
 **Acceptance criteria:**
 - A stranger can clone the repo and run the CLI demo
 - A stranger can point it at their own OpenAI-compatible endpoint
-- All 34 tests pass
+- All 35 tests pass
 - Eval gate: 12/12 tasks pass
 - CI is green
 - Docker image builds and runs
@@ -100,10 +100,10 @@ MacBook/Hermes ──Tailscale──► DGX Spark (Qwen 4.0 35B)
 ## Metrics
 
 **Technical metrics:**
-- Test suite: 34 tests, 100% passing
+- Test suite: 35 tests, 100% passing
 - Eval gate: 12/12 tasks passing, pass_rate 1.00, tool_selection 1.00, budget 1.00
 - CI: green on main
-- Live demo (MacBook → Spark): 4.8s-17s wall time per run, 708-1093 tokens, 2-3 tool calls
+- Live demo (MacBook → Spark): 10 runs over two sessions, 6.9s-57s wall time per run (shared box), 708-1881 input / 1047-4243 output tokens, 1-5 tool calls
 
 **Product metrics (to track post-launch):**
 - Install success rate (target: >95%)
@@ -126,7 +126,7 @@ MacBook/Hermes ──Tailscale──► DGX Spark (Qwen 4.0 35B)
 **What we learned:**
 - The critical gap wasn't missing features — it was the mock-only CLI. Everything else was built.
 - Tailscale handles connectivity to the Spark; SSH auth is separate from Tailscale networking.
-- Real agent runs on Qwen 35B take 4-17 seconds per task with 2-3 tool calls. That's usable latency for a service.
+- Real agent runs on Qwen 35B took 7-25 seconds per task when the Spark was otherwise idle, up to 57 seconds while it was busy. Tool calls themselves are sub-millisecond; the GPU is the cost.
 
 **What's next:**
 - Publish v0.2.0 release
