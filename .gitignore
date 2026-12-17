@@ -13,3 +13,9 @@ build/
 .uv/
 runs.db
 .env
+
+# private working docs (launch marketing + outreach prep) - stay local
+docs/LAUNCH_ARTICLE.linkedin.txt
+docs/LAUNCH_ARTICLE.md
+docs/LINKEDIN_UPDATE.md
+docs/NVIDIA_CONTACT_PREP.md
