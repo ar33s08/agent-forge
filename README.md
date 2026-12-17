@@ -9,7 +9,7 @@
 \_| |_/____/\____/|_| |_|  |_|    \___/|_|_\____/\____/ 
 ```
 
-**Ship LLM agents as real services — not notebooks.**
+**Ship LLM agents as real services — not notebooks.** · [Live product page](https://ar33s08.github.io/agent-forge/)
 
 An agent runtime with the parts that are missing from 90% of agent demos: validated
 tool dispatch, per-tool failure isolation, run budgets (steps *and* dollars), persistent
@@ -163,7 +163,7 @@ $ uv run python scripts/run_eval.py
 tasks=12 passed=12 failed=0 pass_rate=1.00 tool_selection=1.00 budget=1.00
 
 $ uv run pytest -q
-26 passed in 0.29s
+35 passed in 0.39s
 ```
 
 ## Providers
@@ -176,6 +176,26 @@ $ uv run pytest -q
   non-2xx so the retry policy does its job.
 
 Writing one? Implement the 3-member `LlmProvider` protocol (`name`, `complete`).
+
+## Live inference on NVIDIA DGX Spark
+
+The demo harness (`scripts/live_demo.py`) drives real agent runs — no mocks in the
+inference path — from a MacBook over Tailscale against
+`Qwen4-35B-A3B-Spark` (35B MoE, 3B active params/token) served on a single
+NVIDIA DGX Spark. Ten runs across two sessions, goal "What is 17*23? Use the
+calculator tool, then answer":
+
+| Metric | Measured |
+|---|---|
+| Runs succeeded | 10 / 10 |
+| Wall time per run | 6.9 s – 57 s (GPU queueing on a shared box dominates; tool calls are sub-millisecond every time) |
+| Input / output tokens | 708–1,881 / 1,047–4,243 |
+| Tool calls per run | 1–5 |
+
+A fun one: the calculator tool only implements add/subtract, and on every re-run the
+model *noticed*, said so, and multiplied the numbers itself — it didn't trust a tool
+result just because a tool returned one. Full per-run tables and caveats in
+[`BENCHMARK.md`](BENCHMARK.md).
 
 ## Operational notes
 
