@@ -1,7 +1,7 @@
 [project]
 name= "agent-forge"
 version= "0.1.0"
-description= "Ship LLM agents as real services: tool loops, sessions, traces, auth, eval-as-CI."
+description= "Run LLM agents with validated tools, run budgets, and saved traces."
 readme= "README.md"
 license= { text= "Apache-2.0" }
 requires-python= ">=3.11"
